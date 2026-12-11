@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Assassin's Creed: Amed — Diyarbakır 1578</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="game-container"></div>
+<div id="eagle-overlay"></div>
+<div id="damage-flash"></div>
+
+<!-- ============ Hauptmenü ============ -->
+<div id="menu" class="overlay">
+  <div class="menu-box">
+    <div class="menu-kicker">EIN FAN-PROJEKT · NACH DEM GAME DESIGN DOCUMENT</div>
+    <h1>ASSASSIN'S CREED<br><span>AMED</span></h1>
+    <p class="menu-sub">Diyarbakır 1578 — Die schwarze Stadt. Sechs Völker. Ein Lied.<br>
+    Du bist Rezan, Sohn von Genç. Der Orden der Ältesten will die Stimmen Ameds zum Schweigen bringen.</p>
+    <button id="start-btn" class="big-btn">▶ Spiel starten</button>
+    <div class="controls-grid">
+      <div><b>W A S D</b> Laufen</div>
+      <div><b>Maus ziehen</b> Kamera</div>
+      <div><b>Leertaste</b> Springen / Klettern</div>
+      <div><b>Shift</b> Sprinten</div>
+      <div><b>C</b> Schleichen</div>
+      <div><b>F</b> Versteckte Klinge</div>
+      <div><b>E</b> Adlerblick</div>
+      <div><b>Q</b> Baz markiert Wachen</div>
+      <div><b>V</b> Zuhören</div>
+      <div><b>M</b> Weltkarte</div>
+      <div><b>P / Esc</b> Pause</div>
+      <div><b>Touch</b> Joystick + Buttons</div>
+    </div>
+    <p class="menu-note">Original-Fanprojekt. Keine Ubisoft-Assets, keine lizenzierte Musik — alle Modelle, Texte und Klänge sind eigene, prozedural erzeugte Werke. Three.js wird per CDN geladen (Internet nötig).</p>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div id="hud-top-left">
+    <div id="health-bar"><div id="health-fill"></div><span id="health-text">❤ 100</span></div>
+    <div id="objective-box">🎯 <span id="objective-text">Die Animus-Synchronisation beginnt …</span></div>
+    <div id="alert-indicator"></div>
+  </div>
+  <div id="hud-top-right">
+    <div id="compass-strip">N</div>
+    <canvas id="minimap" width="150" height="150"></canvas>
+    <div id="stats-row">
+      <span id="score-value">0</span> Punkte ·
+      <span id="akce-value">🪙 0/16</span> ·
+      <span id="feather-value">🪶 0/5</span>
+    </div>
+    <div id="hud-buttons">
+      <button id="mute-btn" class="hud-btn">🔊 Ton an</button>
+      <button id="eagle-btn" class="hud-btn">🦅 Adlerblick</button>
+      <button id="map-btn" class="hud-btn">🗺 Karte (M)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Untertitel / Cutscene -->
+<div id="subtitle"><span id="subtitle-speaker"></span><span id="subtitle-text"></span></div>
+<button id="skip-btn">Cutscene überspringen ⏭</button>
+<div id="toast"></div>
+
+<!-- ============ Weltkarte ============ -->
+<div id="map-overlay">
+  <div class="map-box">
+    <div class="map-header">
+      <h2>🗺 Weltkarte — Amed 1578</h2>
+      <div>
+        <button id="map-zoom-out" class="map-btn">−</button>
+        <button id="map-zoom-in" class="map-btn">+</button>
+        <button id="map-close" class="map-btn">✕ Schließen (M)</button>
+      </div>
+    </div>
+    <canvas id="map-canvas" width="860" height="560"></canvas>
+    <p class="map-hint">Klicke auf einen grünen Turm (◉), um per Schnellreise dorthin zu reisen. Türme müssen erst synchronisiert werden.</p>
+  </div>
+</div>
+
+<!-- ============ Rang-Bildschirm ============ -->
+<div id="rank-panel" class="overlay">
+  <div class="menu-box">
+    <h2 id="rank-title">Akt I abgeschlossen</h2>
+    <p id="rank-stats"></p>
+    <button id="rank-close" class="big-btn">Weiter im freien Spiel</button>
+  </div>
+</div>
+
+<!-- ============ Pause ============ -->
+<div id="pause-menu" class="overlay">
+  <div class="menu-box">
+    <h2>Pause</h2>
+    <p>Amed wartet auf dich, Rezan.</p>
+    <button id="pause-resume" class="big-btn">▶ Weiter spielen</button>
+    <button id="pause-restart" class="big-btn secondary">↻ Neu starten</button>
+  </div>
+</div>
+
+<!-- ============ Touch-Steuerung ============ -->
+<div id="touch-controls">
+  <div id="joystick"><div id="joystick-knob"></div></div>
+  <div id="touch-buttons">
+    <button id="btn-jump" class="tbtn">▲ Springen</button>
+    <button id="btn-attack" class="tbtn">🗡 Angriff</button>
+    <button id="btn-eagle" class="tbtn">🦅 Adler</button>
+    <button id="btn-sneak" class="tbtn">🤫 Schleichen</button>
+    <button id="btn-baz" class="tbtn">🦅 Baz</button>
+    <button id="btn-interact" class="tbtn">👂 Zuhören</button>
+    <button id="btn-map" class="tbtn">🗺 Karte</button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
