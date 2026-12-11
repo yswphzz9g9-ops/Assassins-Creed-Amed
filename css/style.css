@@ -1,0 +1,127 @@
+/* ============================================================
+   Assassin's Creed: Amed — css/style.css
+   Basalt-Schwarz + Gold, Pergament-Akzente. Mobile-first HUD.
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #141416;
+  font-family: Georgia, 'Times New Roman', serif; color: #e8e0cc; }
+#game-container, #game-container canvas { position: fixed; inset: 0; display: block; }
+.hidden { display: none !important; }
+
+/* ---------- Overlays / Menüs ---------- */
+.overlay { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center;
+  justify-content: center; background: rgba(10, 10, 14, 0.88); padding: 16px; }
+.menu-box { max-width: 640px; width: 100%; text-align: center; background: linear-gradient(160deg, #1c1c22, #121216);
+  border: 2px solid #d4af37; border-radius: 10px; padding: 28px 24px;
+  box-shadow: 0 0 60px rgba(212, 175, 55, 0.25); max-height: 92vh; overflow-y: auto; }
+.menu-kicker { letter-spacing: 3px; font-size: 11px; color: #d4af37; text-transform: uppercase; margin-bottom: 10px; }
+.menu-box h1 { font-size: 44px; line-height: 1.05; letter-spacing: 4px; color: #f5f0e0; }
+.menu-box h1 span { color: #d4af37; font-size: 56px; }
+.menu-box h2 { font-size: 28px; color: #d4af37; margin-bottom: 10px; }
+.menu-sub { margin: 14px 0 20px; font-size: 15px; line-height: 1.6; color: #c9c2ae; }
+.big-btn { display: inline-block; background: #d4af37; color: #141416; border: none; border-radius: 6px;
+  font-family: Georgia, serif; font-size: 19px; font-weight: bold; padding: 13px 34px; cursor: pointer;
+  margin: 8px 4px; letter-spacing: 1px; }
+.big-btn:hover { background: #e8c85a; }
+.big-btn.secondary { background: transparent; color: #d4af37; border: 2px solid #d4af37; }
+.controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; text-align: left;
+  font-size: 13px; margin: 18px auto 6px; max-width: 480px; color: #b8b09a; }
+.controls-grid b { color: #e8e0cc; }
+.menu-note { font-size: 11.5px; color: #8a8474; margin-top: 14px; line-height: 1.5; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+#hud-top-left { position: absolute; top: 12px; left: 12px; max-width: min(430px, 62vw); }
+#health-bar { position: relative; width: 220px; height: 20px; background: rgba(0,0,0,0.6);
+  border: 1px solid #d4af37; border-radius: 4px; overflow: hidden; }
+#health-fill { height: 100%; width: 100%; background: #2e7d32; transition: width 0.25s; }
+#health-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: bold; color: #fff; text-shadow: 0 1px 2px #000; }
+#objective-box { margin-top: 8px; background: rgba(0,0,0,0.62); border-left: 3px solid #d4af37;
+  padding: 8px 10px; font-size: 13.5px; line-height: 1.45; border-radius: 0 4px 4px 0; }
+#alert-indicator { margin-top: 8px; font-size: 14px; font-weight: bold; }
+.alert-chase { color: #ff4444; animation: blink 0.6s infinite alternate; }
+.alert-suspicious { color: #ffaa22; }
+.alert-low { color: #cccccc; }
+@keyframes blink { from { opacity: 1; } to { opacity: 0.45; } }
+
+#hud-top-right { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+#compass-strip { background: rgba(0,0,0,0.6); border: 1px solid #d4af37; border-radius: 4px;
+  padding: 4px 10px; font-size: 14px; letter-spacing: 2px; }
+#compass-strip span { margin: 0 5px; color: #9a938a; }
+#compass-strip .compass-center { color: #d4af37; font-weight: bold; font-size: 17px; }
+#minimap { border: 2px solid #d4af37; border-radius: 6px; background: #141416; width: 150px; height: 150px; }
+#stats-row { background: rgba(0,0,0,0.6); padding: 5px 10px; border-radius: 4px; font-size: 13px; }
+#score-value { color: #d4af37; font-weight: bold; }
+#hud-buttons { display: flex; gap: 6px; pointer-events: auto; }
+.hud-btn { background: rgba(20,20,24,0.85); color: #e8e0cc; border: 1px solid #d4af37; border-radius: 5px;
+  padding: 7px 10px; font-family: Georgia, serif; font-size: 13px; cursor: pointer; }
+.hud-btn:hover { background: #d4af37; color: #141416; }
+
+/* ---------- Untertitel / Toasts ---------- */
+#subtitle { position: fixed; left: 50%; bottom: 12%; transform: translateX(-50%); z-index: 25;
+  max-width: min(680px, 92vw); background: rgba(0,0,0,0.78); border-radius: 6px; padding: 12px 18px;
+  text-align: center; display: none; }
+#subtitle.visible { display: block; }
+#subtitle-speaker { display: block; color: #d4af37; font-weight: bold; font-size: 13px;
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+#subtitle-text { font-size: 17px; line-height: 1.5; font-style: italic; }
+#toast { position: fixed; left: 50%; top: 76px; transform: translateX(-50%); z-index: 26;
+  background: rgba(20,20,24,0.92); border: 1px solid #d4af37; border-radius: 6px; padding: 10px 18px;
+  font-size: 14.5px; text-align: center; max-width: 92vw; display: none; }
+#toast.visible { display: block; }
+#skip-btn { position: fixed; right: 16px; bottom: 18px; z-index: 30; display: none;
+  background: rgba(20,20,24,0.9); color: #e8e0cc; border: 1px solid #d4af37; border-radius: 5px;
+  padding: 9px 14px; font-family: Georgia, serif; font-size: 14px; cursor: pointer; }
+#skip-btn.visible { display: block; }
+
+/* ---------- Weltkarte ---------- */
+#map-overlay { position: fixed; inset: 0; z-index: 35; display: none; align-items: center; justify-content: center;
+  background: rgba(10,10,14,0.85); padding: 12px; }
+#map-overlay.open { display: flex; }
+.map-box { background: #e8d9a8; color: #3a2e20; border-radius: 8px; padding: 14px;
+  max-width: 940px; width: 100%; box-shadow: 0 0 50px rgba(0,0,0,0.6); }
+.map-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.map-header h2 { font-size: 20px; }
+.map-btn { background: #3a2e20; color: #e8d9a8; border: none; border-radius: 5px;
+  padding: 8px 12px; font-family: Georgia, serif; font-size: 14px; cursor: pointer; margin-left: 4px; }
+.map-btn:hover { background: #5a4632; }
+#map-canvas { width: 100%; height: auto; border: 2px solid #8a6d3b; border-radius: 4px; display: block; }
+.map-hint { font-size: 12.5px; margin-top: 8px; font-style: italic; }
+
+/* ---------- Rang / Pause ---------- */
+#rank-panel, #pause-menu { display: none; }
+#rank-panel.visible, #pause-menu.visible { display: flex; }
+#rank-stats { line-height: 1.7; font-size: 15px; margin: 12px 0 16px; }
+
+/* ---------- Effekte ---------- */
+#eagle-overlay { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: none;
+  background: radial-gradient(ellipse at center, rgba(80,140,255,0.10), rgba(20,60,160,0.35)); }
+#eagle-overlay.on { display: block; }
+#damage-flash { position: fixed; inset: 0; z-index: 22; pointer-events: none; display: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(200,0,0,0.5)); }
+#damage-flash.visible { display: block; }
+
+/* ---------- Touch-Steuerung ---------- */
+#touch-controls { position: fixed; inset: 0; z-index: 21; pointer-events: none; display: none; }
+body.touch #touch-controls.visible, #touch-controls.visible { display: block; }
+@media (pointer: coarse) { #touch-controls.visible { display: block; } }
+#joystick { position: absolute; left: 18px; bottom: 90px; width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); border: 2px solid rgba(212,175,55,0.6); pointer-events: auto; touch-action: none; }
+#joystick-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px;
+  border-radius: 50%; background: rgba(212,175,55,0.75); }
+#touch-buttons { position: absolute; right: 14px; bottom: 80px; display: grid;
+  grid-template-columns: 1fr 1fr; gap: 8px; pointer-events: auto; }
+.tbtn { background: rgba(20,20,24,0.75); color: #e8e0cc; border: 1.5px solid #d4af37; border-radius: 8px;
+  padding: 11px 9px; font-family: Georgia, serif; font-size: 12.5px; cursor: pointer; min-width: 86px; touch-action: none; }
+.tbtn:active { background: #d4af37; color: #141416; }
+
+@media (max-width: 640px) {
+  .menu-box h1 { font-size: 30px; } .menu-box h1 span { font-size: 38px; }
+  #minimap { width: 104px; height: 104px; }
+  #health-bar { width: 160px; }
+  #objective-box { font-size: 12px; }
+  #subtitle-text { font-size: 14.5px; }
+  .controls-grid { grid-template-columns: 1fr; }
+  #hud-top-left { max-width: 58vw; }
+}
